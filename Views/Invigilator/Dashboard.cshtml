@@ -1,0 +1,173 @@
+﻿@model IEnumerable<StudentManagementSystem2025.Models.Student>
+
+@{
+    ViewData["Title"] = "Invigilator Dashboard";
+    var totalStudents = Model.Count();
+    var averageMarks = Model.Any() ? Model.Average(s => (s.Maths + s.Physics + s.Chemistry + s.English + s.Programming) / 5.0) : 0;
+    var topStudent = Model.OrderByDescending(s => s.Maths + s.Physics + s.Chemistry + s.English + s.Programming).FirstOrDefault();
+}
+
+<style>
+    body {
+        background-color: #e0f2f1;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .dashboard-container {
+        max-width: 1000px;
+        margin: 50px auto;
+        background: #fff;
+        border-radius: 10px;
+        padding: 30px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2, h4 {
+        color: #009688;
+        font-weight: bold;
+    }
+
+    .stats {
+        display: flex;
+        justify-content: space-around;
+        text-align: center;
+        margin: 20px 0;
+    }
+
+        .stats div {
+            background: #009688;
+            color: white;
+            border-radius: 8px;
+            padding: 15px;
+            flex: 1;
+            margin: 5px;
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 25px;
+    }
+
+    th {
+        background-color: #009688;
+        color: white;
+        text-align: left;
+        padding: 10px;
+    }
+
+    td {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .top-student {
+        margin-top: 30px;
+        background: #f1f8f6;
+        border-left: 5px solid #009688;
+        padding: 15px;
+        border-radius: 5px;
+    }
+
+    .btn-teal {
+        background-color: #009688;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        text-decoration: none;
+    }
+
+        .btn-teal:hover {
+            background-color: #00796b;
+        }
+</style>
+
+<div class="dashboard-container">
+    <h2 class="text-center mb-3">Invigilator Dashboard</h2>
+    <p class="text-center text-muted">Academic Management Portal</p>
+
+    <div class="stats">
+        <div>
+            <h4>@totalStudents</h4>
+            <p>Total Students</p>
+        </div>
+        <div>
+            <h4>@averageMarks.ToString("0.0")%</h4>
+            <p>Average Marks</p>
+        </div>
+        <div>
+            <h4>@Model.Count(s => s.IsActive)</h4>
+            <p>Active Students</p>
+        </div>
+        <div>
+            <h4>5</h4>
+            <p>Subjects</p>
+        </div>
+    </div>
+
+    <div class="mb-4 text-center">
+        <a href="@Url.Action("AddStudent")" class="btn-teal">Add Student</a>
+        <a href="@Url.Action("ManageStudents")" class="btn-teal">Manage Students</a>
+        <a href="@Url.Action("SearchStudent")" class="btn-teal">Search Student</a>
+    </div>
+
+    <h4 class="text-teal mb-3">Recent Students</h4>
+
+    @if (Model.Any())
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Name</th>
+                    <th>Maths</th>
+                    <th>Physics</th>
+                    <th>Chemistry</th>
+                    <th>English</th>
+                    <th>Programming</th>
+                    <th>Total</th>
+                    <th>Edit</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var s in Model.Take(8))
+                {
+                    var total = s.Maths + s.Physics + s.Chemistry + s.English + s.Programming;
+                    <tr>
+                        <td>@s.RollNumber</td>
+                        <td>@s.Name</td>
+                        <td>@s.Maths</td>
+                        <td>@s.Physics</td>
+                        <td>@s.Chemistry</td>
+                        <td>@s.English</td>
+                        <td>@s.Programming</td>
+                        <td>@total</td>
+                        <td>
+                            <a href="@Url.Action("EditMarks", new { id = s.StudentId })" class="btn-teal btn-sm">Edit</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p class="text-center text-muted mt-4">No student records found. Add your first student below.</p>
+        <div class="text-center">
+            <a href="@Url.Action("AddStudent")" class="btn-teal">Add First Student</a>
+        </div>
+    }
+
+    @if (topStudent != null)
+    {
+        var topTotal = topStudent.Maths + topStudent.Physics + topStudent.Chemistry + topStudent.English + topStudent.Programming;
+        var topPercentage = Math.Round(topTotal / 5.0, 2);
+
+        <div class="top-student">
+            <h5>Top Performer: <span class="text-teal">@topStudent.Name</span></h5>
+            <p>Roll No: @topStudent.RollNumber</p>
+            <p>Total Marks: <strong>@topTotal</strong> | Percentage: <strong>@topPercentage%</strong></p>
+        </div>
+    }
+</div>

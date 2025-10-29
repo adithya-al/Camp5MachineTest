@@ -1,0 +1,410 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Student Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --teal-primary: #008080;
+            --teal-dark: #006666;
+            --teal-light: #00a0a0;
+            --teal-lighter: #e0f2f2;
+            --teal-gradient: linear-gradient(135deg, #008080 0%, #00a0a0 100%);
+            --teal-shadow: 0 4px 6px rgba(0, 128, 128, 0.1);
+        }
+
+        .bg-teal {
+            background-color: var(--teal-primary) !important;
+        }
+
+        .bg-teal-dark {
+            background-color: var(--teal-dark) !important;
+        }
+
+        .bg-teal-light {
+            background-color: var(--teal-lighter) !important;
+        }
+
+        .text-teal {
+            color: var(--teal-primary) !important;
+        }
+
+        .btn-teal {
+            background: var(--teal-gradient);
+            border: none;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+            .btn-teal:hover {
+                transform: translateY(-1px);
+                box-shadow: var(--teal-shadow);
+                background: linear-gradient(135deg, #006666 0%, #008080 100%);
+            }
+
+        .btn-outline-teal {
+            color: var(--teal-primary);
+            border: 2px solid var(--teal-primary);
+            background: transparent;
+            font-weight: 500;
+        }
+
+            .btn-outline-teal:hover {
+                background: var(--teal-primary);
+                color: white;
+                transform: translateY(-1px);
+            }
+
+        .navbar-teal {
+            background: var(--teal-gradient) !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-teal {
+            background: var(--teal-gradient);
+            min-height: calc(100vh - 56px);
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-container {
+            background: var(--teal-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .login-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .logo-container {
+            padding: 20px;
+            background: var(--teal-lighter);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dashboard-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--teal-primary);
+        }
+
+            .dashboard-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            }
+
+        .stats-card {
+            background: var(--teal-gradient);
+            color: white;
+            border-radius: 12px;
+            border: none;
+        }
+
+        .nav-link {
+            color: white !important;
+            padding: 12px 20px;
+            margin: 4px 10px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+            .nav-link:hover {
+                background: rgba(255, 255, 255, 0.15);
+                transform: translateX(5px);
+            }
+
+            .nav-link.active {
+                background: rgba(255, 255, 255, 0.25);
+                font-weight: 600;
+            }
+
+        .table-teal thead {
+            background: var(--teal-gradient);
+            color: white;
+        }
+
+            .table-teal thead th {
+                border: none;
+                padding: 15px;
+                font-weight: 600;
+            }
+
+        .form-control:focus {
+            border-color: var(--teal-light);
+            box-shadow: 0 0 0 0.2rem rgba(0, 128, 128, 0.25);
+        }
+
+        .alert-teal {
+            background-color: var(--teal-lighter);
+            border: 1px solid var(--teal-light);
+            color: var(--teal-dark);
+        }
+
+        .badge-teal {
+            background: var(--teal-gradient);
+        }
+
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .min-vh-100 {
+            min-height: 100vh;
+        }
+        /* Professional Login Styles */
+        .login-container {
+            background: var(--teal-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .login-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo-container {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .input-group-text {
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-control {
+            border: 1px solid #e0f2f2;
+            transition: all 0.3s ease;
+        }
+
+            .form-control:focus {
+                border-color: var(--teal-primary);
+                box-shadow: 0 0 0 0.2rem rgba(0, 128, 128, 0.1);
+            }
+
+        .btn-teal {
+            padding: 12px 24px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+            .btn-teal:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(0, 128, 128, 0.3);
+            }
+
+        /* Responsive adjustments */
+        @@media (max-width: 576px) {
+            .login-container
+
+        {
+            padding: 10px;
+        }
+
+        .card-body {
+            padding: 1.5rem !important;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    @if (ViewContext.RouteData.Values["controller"]?.ToString() == "Account" &&
+    ViewContext.RouteData.Values["action"]?.ToString() == "Login")
+    {
+        @RenderBody()
+    }
+    else
+    {
+        <header>
+            <nav class="navbar navbar-expand-lg navbar-teal navbar-dark">
+                <div class="container">
+                    <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                        <i class="fas fa-graduation-cap fa-lg me-2"></i>
+                        <span>Student Management System</span>
+                    </a>
+
+                    <div class="d-flex align-items-center">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <div class="navbar-text me-3 d-flex align-items-center">
+                                <i class="fas fa-user-circle me-2"></i>
+                                <span>@User.Identity.Name</span>
+                                <span class="badge bg-light text-teal ms-2 fw-normal">
+                                    <i class="fas fa-shield-alt me-1"></i>
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <text>Admin</text>
+                                    }
+                                    else if (User.IsInRole("Invigilator"))
+                                    {
+                                        <text>Invigilator</text>
+                                    }
+                                    else if (User.IsInRole("Student"))
+                                    {
+                                        <text>Student</text>
+                                    }
+                                </span>
+                            </div>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-outline-light btn-sm">
+                                    <i class="fas fa-sign-out-alt me-1"></i>Logout
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <div class="container-fluid">
+            <div class="row">
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <div class="col-md-3 col-lg-2 sidebar-teal d-print-none">
+                        <div class="position-sticky pt-4">
+                            <ul class="nav flex-column">
+                                <!-- ADMIN MENU -->
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" && ViewContext.RouteData.Values["controller"]?.ToString() == "Admin" ? "active" : "")"
+                                           asp-controller="Admin" asp-action="Dashboard">
+                                            <i class="fas fa-crown me-2"></i>Admin Dashboard
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "SystemOverview" ? "active" : "")"
+                                           asp-controller="Admin" asp-action="SystemOverview">
+                                            <i class="fas fa-chart-pie me-2"></i>System Analytics
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "UserManagement" ? "active" : "")"
+                                           asp-controller="Admin" asp-action="UserManagement">
+                                            <i class="fas fa-users-cog me-2"></i>User Management
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Reports" ? "active" : "")"
+                                           asp-controller="Admin" asp-action="Reports">
+                                            <i class="fas fa-file-alt me-2"></i>Reports
+                                        </a>
+                                    </li>
+                                }
+
+                                <!-- INVIGILATOR MENU -->
+                                @if (User.IsInRole("Invigilator"))
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" && ViewContext.RouteData.Values["controller"]?.ToString() == "Invigilator" ? "active" : "")"
+                                           asp-controller="Invigilator" asp-action="Dashboard">
+                                            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "AddStudent" ? "active" : "")"
+                                           asp-controller="Invigilator" asp-action="AddStudent">
+                                            <i class="fas fa-user-plus me-2"></i>Add Student
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "ManageStudents" ? "active" : "")"
+                                           asp-controller="Invigilator" asp-action="ManageStudents">
+                                            <i class="fas fa-users me-2"></i>Manage Students
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "SearchStudent" ? "active" : "")"
+                                           asp-controller="Invigilator" asp-action="SearchStudent">
+                                            <i class="fas fa-search me-2"></i>Search Student
+                                        </a>
+                                    </li>
+                                }
+
+                                <!-- STUDENT MENU -->
+                                @if (User.IsInRole("Student"))
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" && ViewContext.RouteData.Values["controller"]?.ToString() == "Student" ? "active" : "")"
+                                           asp-controller="Student" asp-action="Dashboard">
+                                            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "MyMarks" ? "active" : "")"
+                                           asp-controller="Student" asp-action="MyMarks">
+                                            <i class="fas fa-chart-bar me-2"></i>Academic Record
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Profile" ? "active" : "")"
+                                           asp-controller="Student" asp-action="Profile">
+                                            <i class="fas fa-user me-2"></i>Profile
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                }
+
+                <main class="@(User.Identity.IsAuthenticated ? "col-md-9 col-lg-10" : "col-12") ms-sm-auto px-md-4 py-4">
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="fas fa-check-circle me-2"></i>@TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="fas fa-exclamation-circle me-2"></i>@TempData["ErrorMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+                    @if (TempData["InfoMessage"] != null)
+                    {
+                        <div class="alert alert-info alert-dismissible fade show" role="alert">
+                            <i class="fas fa-info-circle me-2"></i>@TempData["InfoMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+    }
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,142 @@
+﻿@model StudentManagementSystem2025.Models.Student
+
+@{
+    ViewData["Title"] = "Student Dashboard";
+    var totalMarks = Model.Maths + Model.Physics + Model.Chemistry + Model.English + Model.Programming;
+    var percentage = Math.Round(totalMarks / 5.0, 2);
+    var grade = percentage >= 90 ? "A+" :
+                percentage >= 80 ? "A" :
+                percentage >= 70 ? "B" :
+                percentage >= 60 ? "C" :
+                percentage >= 50 ? "D" : "F";
+}
+
+<style>
+    body {
+        background-color: #e0f2f1;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .dashboard-container {
+        max-width: 900px;
+        margin: 50px auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        color: #009688;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .summary {
+        text-align: center;
+        margin: 20px 0;
+    }
+
+        .summary h4 {
+            color: #009688;
+            font-weight: 600;
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th {
+        background-color: #009688;
+        color: white;
+        text-align: left;
+        padding: 10px;
+    }
+
+    td {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .grade {
+        font-weight: bold;
+        color: #009688;
+    }
+
+    .performance {
+        font-style: italic;
+    }
+</style>
+
+<div class="dashboard-container">
+    <h2>Student Dashboard</h2>
+    <p class="text-center text-muted mb-4">Welcome, <strong>@Model.Name</strong> (Roll No: @Model.RollNumber)</p>
+
+    <div class="summary">
+        <h4>Total Marks: @totalMarks / 500</h4>
+        <h4>Percentage: @percentage%</h4>
+        <h4>Grade: @grade</h4>
+    </div>
+
+    <h5 class="text-teal mt-4">Subject-wise Marks</h5>
+    <table>
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Marks</th>
+                <th>Grade</th>
+                <th>Performance</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                var subjects = new[]
+                {
+            new { Name = "Mathematics", Marks = Model.Maths },
+            new { Name = "Physics", Marks = Model.Physics },
+            new { Name = "Chemistry", Marks = Model.Chemistry },
+            new { Name = "English", Marks = Model.English },
+            new { Name = "Programming", Marks = Model.Programming }
+            };
+
+                foreach (var s in subjects)
+                {
+                    var subjectGrade = s.Marks >= 90 ? "A+" :
+                    s.Marks >= 80 ? "A" :
+                    s.Marks >= 70 ? "B" :
+                    s.Marks >= 60 ? "C" :
+                    s.Marks >= 50 ? "D" : "F";
+
+                    var performance = s.Marks >= 80 ? "Excellent" :
+                    s.Marks >= 70 ? "Good" :
+                    s.Marks >= 60 ? "Average" :
+                    s.Marks >= 50 ? "Below Average" : "Needs Improvement";
+                }
+            }
+
+            @foreach (var s in subjects)
+            {
+                var subjectGrade = s.Marks >= 90 ? "A+" :
+                s.Marks >= 80 ? "A" :
+                s.Marks >= 70 ? "B" :
+                s.Marks >= 60 ? "C" :
+                s.Marks >= 50 ? "D" : "F";
+
+                var performance = s.Marks >= 80 ? "Excellent" :
+                s.Marks >= 70 ? "Good" :
+                s.Marks >= 60 ? "Average" :
+                s.Marks >= 50 ? "Below Average" : "Needs Improvement";
+
+                <tr>
+                    <td>@s.Name</td>
+                    <td>@s.Marks</td>
+                    <td class="grade">@subjectGrade</td>
+                    <td class="performance">@performance</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
